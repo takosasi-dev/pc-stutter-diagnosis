@@ -3,7 +3,7 @@
 「たまにカクつく」の原因を推測ではなく実測で切り分ける。
 
 **GUIで使うなら `python stutter_gui.py` を実行。**
-(exeが欲しい場合は下記「ビルド」の手順で `stutter_gui.exe` を自分で作れる。ダブルクリックだけで使え、Pythonもコマンドも要らなくなる)
+ビルド済みexeが欲しい場合は [Releases](../../releases) からダウンロードするか、下記「ビルド」の手順で `stutter_gui.exe` を自分で作れる。ダブルクリックだけで使え、Pythonもコマンドも要らなくなる。
 
 CLIも同じ:
 
@@ -95,8 +95,7 @@ python -m PyInstaller --onefile --noconsole --clean -y --distpath . --workpath b
 pdh.py             PDH API の薄いラッパ。サンプリングの実体
 stutter_diag.py    採取・集計・判定・レポート・保存
 stutter_gui.py     GUI。測定はせず stutter_diag を呼ぶだけ
-stutter_gui.exe    上をPyInstallerで固めたもの
-results/           ラベル付きJSON
+results/           ラベル付きJSON(実行時に生成。リポジトリには含まれない)
 ```
 
 自己テストは3本とも `--selftest` で走る（`pdh.py` は引数なし）。
