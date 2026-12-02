@@ -1,5 +1,7 @@
 # PC遅延診断（カクつき）
 
+![PC遅延診断。処理時間の折れ線に 1 か所だけ赤い山が立つ画面の板と、ストップウォッチ](docs/hero.png)
+
 「たまにカクつく」の原因を推測ではなく実測で切り分ける。
 
 **GUIで使うなら `python stutter_gui.py` を実行。**
@@ -35,7 +37,7 @@ exeは **`stutter_diag.py` と同じフォルダに置くこと**。`results/` �
 ### ビルド
 
 ```
-python -m PyInstaller --onefile --noconsole --clean -y --distpath . --workpath build --specpath build --collect-data sv_ttk --name stutter_gui stutter_gui.py
+python -m PyInstaller --onefile --noconsole --clean -y --distpath . --workpath build --specpath build --collect-data sv_ttk --icon ../assets/icon.ico --add-data "../assets/icon.png;assets" --name stutter_gui stutter_gui.py
 ```
 
 `--collect-data sv_ttk` を落とすとテーマのtclファイルが同梱されず、exeだけ起動時に落ちる。

@@ -397,5 +397,11 @@ if __name__ == "__main__":
         _selftest()
     else:
         root = tk.Tk()
+        try:  # 窓のアイコン(exe では同梱の assets/icon.png)。読めなくても起動は止めない
+            base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+            root._icon = tk.PhotoImage(file=str(base / "assets" / "icon.png"))
+            root.iconphoto(True, root._icon)
+        except Exception:
+            pass
         App(root)
         root.mainloop()
